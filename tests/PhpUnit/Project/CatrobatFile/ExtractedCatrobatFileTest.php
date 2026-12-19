@@ -309,7 +309,7 @@ class ExtractedCatrobatFileTest extends TestCase
     $remixes_string = 'スーパー時計 12 ['.$first_expected_url
         .'], いやいや棒 [ 01 やねうら部屋(びっくりハウス) remix お化け屋敷 ['.$second_expected_url
         .'], The Periodic Table 2 ['.$third_expected_url.']]';
-    $this->extracted_catrobat_file->getProjectXmlProperties()->header->url = $remixes_string;
+    $this->extracted_catrobat_file->getHeader()->url = $remixes_string;
     $urls = $this->extracted_catrobat_file->getRemixesData($new_program_id, true, $program_repository);
 
     $this->assertions(3, $urls, [$first_expected_url, $second_expected_url, $third_expected_url],
@@ -329,7 +329,7 @@ class ExtractedCatrobatFileTest extends TestCase
     $remixes_string = 'スーパー時計 12 ['.$first_expected_url
         .'], いやいや棒 [ 01 やねうら部屋(びっくりハウス) remix お化け屋敷 ['.$second_expected_url
         .'], The Periodic Table 2 ['.$third_expected_url.']]';
-    $this->extracted_catrobat_file->getProjectXmlProperties()->header->url = $remixes_string;
+    $this->extracted_catrobat_file->getHeader()->url = $remixes_string;
     $urls = $this->extracted_catrobat_file->getRemixesData($new_program_id, true, $program_repository);
 
     $this->assertions(2, $urls, [$first_expected_url, $second_expected_url],
@@ -349,7 +349,7 @@ class ExtractedCatrobatFileTest extends TestCase
     $remixes_string = 'スーパー時計 12 ['.$first_expected_url
         .'], いやいや棒 [ 01 やねうら部屋(びっくりハウス) remix お化け屋敷 ['.$second_expected_url
         .'], The Periodic Table 2 ['.$third_expected_url.']]';
-    $this->extracted_catrobat_file->getProjectXmlProperties()->header->url = $remixes_string;
+    $this->extracted_catrobat_file->getHeader()->url = $remixes_string;
     $urls = $this->extracted_catrobat_file->getRemixesData($new_program_id, true, $program_repository);
 
     $this->assertions(1, $urls, [$first_expected_url],
@@ -370,7 +370,7 @@ class ExtractedCatrobatFileTest extends TestCase
     $remixes_string = 'いやいや棒 12 [いやいや棒 9010~(89) [やねうら部屋(びっくりハウス) remix お化け屋敷 ['.$first_expected_url
         .'], The 12 Periodic Table 234 ['.$second_expected_url.']], スーパー時計 ['.$third_expected_url
         .']], NYAN CAT RUNNER (BETA) ['.$fourth_expected_url.']';
-    $this->extracted_catrobat_file->getProjectXmlProperties()->header->url = $remixes_string;
+    $this->extracted_catrobat_file->getHeader()->url = $remixes_string;
     $urls = $this->extracted_catrobat_file->getRemixesData($new_program_id, true, $program_repository);
 
     $this->assertions(4, $urls, [$first_expected_url, $second_expected_url, $third_expected_url, $fourth_expected_url],
@@ -391,7 +391,7 @@ class ExtractedCatrobatFileTest extends TestCase
     $remixes_string = 'いやいや棒 12 [いやいや棒 9010~(89) [やねうら部屋(びっくりハウス) remix お化け屋敷 ['.$first_expected_url
         .'], The 12 Periodic Table 234 ['.$second_expected_url.']], スーパー時計 ['.$third_expected_url
         .']], NYAN CAT RUNNER (BETA) ['.$fourth_expected_url.']';
-    $this->extracted_catrobat_file->getProjectXmlProperties()->header->url = $remixes_string;
+    $this->extracted_catrobat_file->getHeader()->url = $remixes_string;
     $urls = $this->extracted_catrobat_file->getRemixesData($new_program_id, true, $program_repository);
 
     $this->assertions(2, $urls, [$first_expected_url, $second_expected_url],
@@ -412,7 +412,7 @@ class ExtractedCatrobatFileTest extends TestCase
     $remixes_string = 'いやいや棒 12 [いやいや棒 9010~(89) [やねうら部屋(びっくりハウス) remix お化け屋敷 ['.$first_expected_url
         .'], The 12 Periodic Table 234 ['.$second_expected_url.']], スーパー時計 ['.$third_expected_url
         .']], NYAN CAT RUNNER (BETA) ['.$fourth_expected_url.']';
-    $this->extracted_catrobat_file->getProjectXmlProperties()->header->url = $remixes_string;
+    $this->extracted_catrobat_file->getHeader()->url = $remixes_string;
     $urls = $this->extracted_catrobat_file->getRemixesData($new_program_id, true, $program_repository);
 
     $this->assertions(1, $urls, [$first_expected_url],
@@ -433,7 +433,7 @@ class ExtractedCatrobatFileTest extends TestCase
     $remixes_string = 'いやいや棒 12 [いやいや棒 9010~(89) [やねうら部屋(びっくりハウス) remix お化け屋敷 ['.$first_expected_url
         .'], The 12 Periodic Table 234 ['.$second_expected_url.']], スーパー時計 ['.$third_expected_url
         .']], NYAN CAT RUNNER (BETA) ['.$fourth_expected_url.']';
-    $this->extracted_catrobat_file->getProjectXmlProperties()->header->url = $remixes_string;
+    $this->extracted_catrobat_file->getHeader()->url = $remixes_string;
     $urls = $this->extracted_catrobat_file->getRemixesData($new_program_id, false, $program_repository);
 
     $this->assertions(2, $urls, [$first_expected_url, $fourth_expected_url],
@@ -616,6 +616,32 @@ class ExtractedCatrobatFileTest extends TestCase
       'quotation mark' => ['&quot;Hi&quot;.png', '"Hi".png'],
       'escaped entity text' => ['&amp;lt;3.png', '&lt;3.png'],
     ];
+  }
+
+  public function testGetHeaderReturnsHeaderElement(): void
+  {
+    $header = $this->extracted_catrobat_file->getHeader();
+
+    $this->assertSame('test', (string) $header->programName);
+  }
+
+  public function testGetHeaderThrowsExceptionWhenHeaderIsMissing(): void
+  {
+    $directory = BootstrapExtension::$CACHE_DIR.'program_without_header/';
+    $filesystem = new Filesystem();
+    $filesystem->dumpFile($directory.'code.xml', '<?xml version="1.0" encoding="UTF-8"?><program/>');
+
+    try {
+      $extracted_file = new ExtractedCatrobatFile($directory, '/webpath', 'hash');
+
+      $this->expectException(InvalidCatrobatFileException::class);
+      $this->expectExceptionMessage('errors.xml.missing.header');
+      $this->expectExceptionCode(509);
+
+      $extracted_file->getHeader();
+    } finally {
+      $filesystem->remove($directory);
+    }
   }
 
   /**

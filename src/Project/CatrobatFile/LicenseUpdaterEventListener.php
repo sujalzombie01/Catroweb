@@ -26,9 +26,9 @@ class LicenseUpdaterEventListener
    */
   public function update(ExtractedCatrobatFile $file): void
   {
-    $project_xml_properties = $file->getProjectXmlProperties();
-    $project_xml_properties->header->mediaLicense = self::MEDIA_LICENSE;
-    $project_xml_properties->header->programLicense = self::PROJECT_LICENSE;
+    $header = $file->getHeader();
+    $header->mediaLicense = self::MEDIA_LICENSE;
+    $header->programLicense = self::PROJECT_LICENSE;
     $file->saveProjectXmlProperties();
   }
 }

@@ -239,6 +239,16 @@ class ExtractedCatrobatFile
     return $this->project_xml_properties;
   }
 
+  public function getHeader(): \SimpleXMLElement
+  {
+    $header = $this->project_xml_properties->header;
+    if (null === $header) {
+      throw new InvalidCatrobatFileException('errors.xml.missing.header', 509);
+    }
+
+    return $header;
+  }
+
   /**
    * @throws \Exception
    */
@@ -352,16 +362,6 @@ class ExtractedCatrobatFile
     $scenes = $this->project_xml_properties->xpath('//scenes');
 
     return [] !== $scenes;
-  }
-
-  private function getHeader(): \SimpleXMLElement
-  {
-    $header = $this->project_xml_properties->header;
-    if (null === $header) {
-      throw new InvalidCatrobatFileException('errors.xml.missing.header', 509);
-    }
-
-    return $header;
   }
 
   private function createDirectoryIfNotExist(string $directory): void

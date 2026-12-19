@@ -48,15 +48,15 @@ class RemixManipulationCatrobatFileExtractor extends CatrobatFileExtractor
     }
 
     $remix_url_string = $previous_parent_string;
-    $program_xml_properties = $extracted_catrobat_file->getProjectXmlProperties();
+    $header = $extracted_catrobat_file->getHeader();
 
     // NOTE: force using Catrobat language version 0.994 in order to allow multiple parents (see: RemixUpdater.php)
-    if ($program_xml_properties->header->catrobatLanguageVersion < '0.994') {
-      $program_xml_properties->header->catrobatLanguageVersion = '0.993';
+    if ($header->catrobatLanguageVersion < '0.994') {
+      $header->catrobatLanguageVersion = '0.993';
     }
 
-    $program_xml_properties->header->remixOf = '';
-    $program_xml_properties->header->url = $remix_url_string;
+    $header->remixOf = '';
+    $header->url = $remix_url_string;
     $extracted_catrobat_file->saveProjectXmlProperties();
 
     ++$this->current_program_id;

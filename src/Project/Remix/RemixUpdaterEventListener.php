@@ -53,7 +53,7 @@ class RemixUpdaterEventListener
     );
     $scratch_remixes_data = array_filter($remixes_data, static fn (RemixData $remix_data): bool => $remix_data->isScratchProject());
     $scratch_info_data = [];
-    $project_xml_properties = $file->getProjectXmlProperties();
+    $header = $file->getHeader();
     $remix_url_string = $file->getRemixUrlsString();
 
     // ignore remix parents of old Catrobat projects, Catroid had a bug until Catrobat Language Version 0.992
@@ -81,9 +81,9 @@ class RemixUpdaterEventListener
       });
     }
 
-    $project_xml_properties->header->remixOf = $remix_url_string;
-    $project_xml_properties->header->url = $this->router->generate('project', ['id' => $project->getId(), 'theme' => Flavor::POCKETCODE]);
-    $project_xml_properties->header->userHandle = $project->getUser()->getUsername();
+    $header->remixOf = $remix_url_string;
+    $header->url = $this->router->generate('project', ['id' => $project->getId(), 'theme' => Flavor::POCKETCODE]);
+    $header->userHandle = $project->getUser()->getUsername();
     $file->saveProjectXmlProperties();
   }
 

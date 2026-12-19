@@ -140,12 +140,6 @@
       <code><![CDATA[$user->getId()]]></code>
     </PossiblyNullArgument>
   </file>
-  <file src="src/Project/CatrobatFile/LicenseUpdaterEventListener.php">
-    <PossiblyNullPropertyAssignment>
-      <code><![CDATA[$project_xml_properties->header]]></code>
-      <code><![CDATA[$project_xml_properties->header]]></code>
-    </PossiblyNullPropertyAssignment>
-  </file>
   <file src="src/Project/ProjectManager.php">
     <PossiblyNullArgument>
       <code><![CDATA[$extracted_file->getScreenshotPath()]]></code>
@@ -177,11 +171,6 @@
     <PossiblyNullArgument>
       <code><![CDATA[$project->getId()]]></code>
     </PossiblyNullArgument>
-    <PossiblyNullPropertyAssignment>
-      <code><![CDATA[$project_xml_properties->header]]></code>
-      <code><![CDATA[$project_xml_properties->header]]></code>
-      <code><![CDATA[$project_xml_properties->header]]></code>
-    </PossiblyNullPropertyAssignment>
     <PossiblyNullReference>
       <code><![CDATA[getUsername]]></code>
     </PossiblyNullReference>
@@ -262,16 +251,6 @@
     <PossiblyUndefinedArrayOffset>
       <code><![CDATA[$_ENV['APP_ENV']]]></code>
     </PossiblyUndefinedArrayOffset>
-  </file>
-  <file src="src/System/Commands/Helpers/RemixManipulationCatrobatFileExtractor.php">
-    <PossiblyNullPropertyAssignment>
-      <code><![CDATA[$program_xml_properties->header]]></code>
-      <code><![CDATA[$program_xml_properties->header]]></code>
-      <code><![CDATA[$program_xml_properties->header]]></code>
-    </PossiblyNullPropertyAssignment>
-    <PossiblyNullPropertyFetch>
-      <code><![CDATA[$program_xml_properties->header->catrobatLanguageVersion]]></code>
-    </PossiblyNullPropertyFetch>
   </file>
   <file src="src/System/Commands/ImportProjects/ImportProjectsFromShare.php">
     <PossiblyNullArgument>
@@ -493,17 +472,6 @@
     <PossiblyNullArgument>
       <code><![CDATA[$user->getId()]]></code>
     </PossiblyNullArgument>
-  </file>
-  <file src="tests/PhpUnit/Project/CatrobatFile/ExtractedCatrobatFileTest.php">
-    <PossiblyNullPropertyAssignment>
-      <code><![CDATA[$this->extracted_catrobat_file->getProjectXmlProperties()->header]]></code>
-      <code><![CDATA[$this->extracted_catrobat_file->getProjectXmlProperties()->header]]></code>
-      <code><![CDATA[$this->extracted_catrobat_file->getProjectXmlProperties()->header]]></code>
-      <code><![CDATA[$this->extracted_catrobat_file->getProjectXmlProperties()->header]]></code>
-      <code><![CDATA[$this->extracted_catrobat_file->getProjectXmlProperties()->header]]></code>
-      <code><![CDATA[$this->extracted_catrobat_file->getProjectXmlProperties()->header]]></code>
-      <code><![CDATA[$this->extracted_catrobat_file->getProjectXmlProperties()->header]]></code>
-    </PossiblyNullPropertyAssignment>
   </file>
   <file src="tests/PhpUnit/Project/CatrobatFile/LicenseUpdaterEventListenerTest.php">
     <PossiblyNullPropertyFetch>
