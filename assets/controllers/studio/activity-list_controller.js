@@ -3,6 +3,8 @@ import { escapeHtml } from '../../Components/HtmlEscape'
 
 /* stimulusFetch: 'lazy' */
 export default class extends Controller {
+  static targets = ['loadMore']
+
   static values = {
     activitiesUrl: String,
     studioId: String,
@@ -23,11 +25,30 @@ export default class extends Controller {
     const listElement = document.getElementById(this.listElementIdValue)
     listElement.innerHTML = ''
     this.cursor = null
+    this.hasMore = false
+    this.activitiesGeneration = (this.activitiesGeneration ?? 0) + 1
+    if (this.hasLoadMoreTarget) {
+      this.loadMoreTarget.hidden = true
+    }
 
     await this._fetchActivities(listElement)
   }
 
+  async loadMoreActivities() {
+    if (!this.hasMore || !this.cursor) return
+    const button = this.loadMoreTarget
+    if (button.disabled) return
+    button.disabled = true
+    const listElement = document.getElementById(this.listElementIdValue)
+    try {
+      await this._fetchActivities(listElement)
+    } finally {
+      button.disabled = false
+    }
+  }
+
   async _fetchActivities(listElement) {
+    const generation = this.activitiesGeneration
     const url = new URL(this.activitiesUrlValue, window.location.origin)
     url.searchParams.set('limit', '50')
     if (this.cursor) {
@@ -41,8 +62,15 @@ export default class extends Controller {
       }
 
       const data = await response.json()
-      this.hasMore = data.has_more
-      this.cursor = data.next_cursor
+      if (generation !== this.activitiesGeneration) {
+        return
+      }
+
+      this.hasMore = Boolean(data.has_more)
+      this.cursor = data.has_more ? data.next_cursor : null
+      if (this.hasLoadMoreTarget) {
+        this.loadMoreTarget.hidden = !this.cursor
+      }
 
       const transJoin = this.element.dataset.transJoinStudio || '%user% joined the studio'
       const transAddProject = this.element.dataset.transAddProject || '%user% added a project'

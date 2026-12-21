@@ -497,7 +497,17 @@ function renderActivitiesSection(header, studio, baseUrl, studioId, isAdmin) {
           <span class="material-icons">schedule</span>
           <span id="activity_count" class="ms-2 activity_count">${studio.activities_count ?? 0}</span>
         </a>
-        ${createModalHtml(modalId, header.dataset.transActivityTitle, listId)}
+        ${createModalHtml(
+          modalId,
+          header.dataset.transActivityTitle,
+          listId,
+          `
+          <button type="button" id="${listId}LoadMore" class="btn btn-outline-primary"
+                  data-studio--activity-list-target="loadMore"
+                  data-action="studio--activity-list#loadMoreActivities" hidden>
+            ${escapeHtml(header.dataset.transLoadMore)}
+          </button>`,
+        )}
       </div>
     `
   } else {
