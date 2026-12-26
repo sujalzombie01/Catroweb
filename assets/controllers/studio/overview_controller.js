@@ -639,9 +639,11 @@ export default class extends Controller {
         showSnackbar('#share-snackbar', this.translations.adminsCannotLeave, SnackbarDuration.error)
       } else {
         console.error(isLeave ? 'Leave failed:' : 'Cancel request failed:', response.status)
+        showSnackbar('#share-snackbar', this.translations.error, SnackbarDuration.error)
       }
     } catch (error) {
       console.error(isLeave ? 'Leave error:' : 'Cancel request error:', error)
+      showSnackbar('#share-snackbar', this.translations.error, SnackbarDuration.error)
     }
   }
 
