@@ -253,7 +253,7 @@ class Project implements \Stringable
   /**
    * @var Collection<int, ProjectCustomTranslation>
    */
-  #[ORM\OneToMany(targetEntity: ProjectCustomTranslation::class, mappedBy: 'project', cascade: ['remove'])]
+  #[ORM\OneToMany(targetEntity: ProjectCustomTranslation::class, mappedBy: 'project', cascade: ['remove'], fetch: 'EXTRA_LAZY')]
   private Collection $custom_translations;
 
   /**
